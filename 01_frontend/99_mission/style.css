@@ -1,0 +1,405 @@
+:root {
+	--background: #f5f7f2;
+	--surface: #ffffff;
+	--ink: #18221e;
+	--muted: #68736d;
+	--line: #dfe6dc;
+	--accent: #c9f269;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	min-width: 320px;
+	background: var(--background);
+	color: var(--ink);
+	font-family: "Trebuchet MS", "Malgun Gothic", sans-serif;
+}
+
+.site-header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 1000;
+	width: 100%;
+	height: 75px;
+	background: var(--background);
+	border-bottom: 1px solid var(--line);
+}
+
+.container {
+	width: min(100% - 32px, 960px);
+	margin: 0 auto;
+}
+
+.site-header .container {
+	padding: 16px 0;
+	position: relative; /* 추가: 모바일에서 펼쳐지는 nav를 이 컨테이너 기준으로 위치시키기 위함 */
+}
+
+.primary-nav {
+	display: flex;
+	gap: 8px;
+}
+
+/* 추가: 모바일용 햄버거 토글 버튼 (데스크톱에서는 기본적으로 숨김) */
+.nav-toggle {
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 40px;
+	height: 40px;
+	padding: 8px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	cursor: pointer;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+	background: #e9eee5;
+}
+
+.nav-toggle-bar {
+	display: block;
+	width: 100%;
+	height: 2px;
+	background: var(--ink);
+	border-radius: 2px;
+}
+
+.nav-link,
+.social-link {
+	text-decoration: none;
+}
+
+.nav-link {
+	display: inline-block;
+	padding: 10px 16px;
+	border-radius: 10px;
+	color: var(--ink);
+	font-weight: 700;
+	transition: background 150ms ease; /* 추가: 호버 시 색상 변화를 부드럽게 */
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+	background: #e9eee5;
+}
+
+.nav-link[aria-current="page"] {
+	/* 수정: --accent(라임그린)는 배경과 톤이 너무 달라서, 배경과 같은 계열이면서 구분되는 --muted로 변경 */
+	background: var(--muted);
+	color: var(--surface);
+}
+
+main {
+	padding-top: 75px;
+}
+
+main .container {
+	padding: 88px 0;
+}
+
+.home-main .container {
+	padding-top: 24px;
+}
+
+.keyword-main .container {
+	padding-top: 24px;
+}
+
+.intro {
+	margin-bottom: 56px;
+}
+
+.eyebrow,
+.card-number {
+	margin: 0 0 16px;
+	color: var(--muted);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin-top: 0;
+}
+
+h1 {
+	max-width: 650px;
+	padding: 24px 0;
+	margin-bottom: 24px;
+	font-size: clamp(2.8rem, 7vw, 4.8rem);
+	line-height: 1.12;
+	letter-spacing: -0.04em;
+}
+
+.intro-title,
+.keyword-title {
+	margin-right: auto;
+	margin-left: auto;
+	/* 수정: 어떤 화면 크기에서도 nowrap 한 줄이 720px 컨테이너 안에 들어가도록 vw 계수 재계산 (기존 5vw~3.8rem은 노트북 크기에서 넘침) */
+	font-size: clamp(0.8rem, 3.5vw, 2.2rem);
+	line-height: 1.3;
+	letter-spacing: -0.04em;
+	font-weight: 700;
+	white-space: nowrap; /* 수정: 요구사항상 무조건 한 줄 유지, 대신 font-size를 화면 폭에 맞게 축소해서 넘침 방지 */
+	text-align: center;
+}
+
+.intro-title {
+	max-width: 720px;
+}
+
+.keyword-title {
+	max-width: 100%;
+}
+
+.section-heading {
+	margin-bottom: 20px;
+	font-size: 1.5rem;
+	text-align: center;
+}
+
+.social-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.social-card,
+.keyword-card {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 18px;
+}
+
+.social-card {
+	padding: 24px;
+	box-shadow: 0 12px 28px rgba(24, 34, 30, 0.06);
+	transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.social-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 16px 32px rgba(24, 34, 30, 0.1);
+}
+
+.social-card h3,
+.keyword-card h2 {
+	margin-bottom: 8px;
+}
+
+.social-card h3 {
+	font-size: 1.25rem;
+}
+
+.social-card p,
+.keyword-card p:last-child {
+	margin-bottom: 0;
+	color: var(--muted);
+	line-height: 1.7;
+}
+
+.social-link {
+	display: block;
+	margin-top: 24px;
+	padding: 12px 16px;
+	border-radius: 10px;
+	color: #ffffff;
+	font-weight: 700;
+	text-align: center;
+}
+
+.blog-link {
+	background: #03c75a;
+}
+
+.instagram-link {
+	background: linear-gradient(110deg, #f58529, #dd2a7b, #8134af);
+}
+
+.youtube-link {
+	background: linear-gradient(110deg, #ff0000, #b30000);
+	box-shadow: 0 8px 16px rgba(255, 0, 0, 0.2);
+}
+
+.github-link {
+	background: linear-gradient(110deg, #111827, #4b5563);
+}
+
+.blog-link:hover,
+.blog-link:focus-visible {
+	background: #029b47;
+}
+
+.instagram-link:hover,
+.instagram-link:focus-visible {
+	background: linear-gradient(110deg, #d96d1e, #ba2165, #68288e);
+}
+
+.youtube-link:hover,
+.youtube-link:focus-visible {
+	background: linear-gradient(110deg, #d90000, #8f0000);
+	box-shadow: 0 10px 20px rgba(179, 0, 0, 0.28);
+}
+
+.github-link:hover,
+.github-link:focus-visible {
+	background: linear-gradient(110deg, #030712, #374151);
+}
+
+.keyword-slider {
+	/* 수정: 620px -> 100%, 양옆 여백을 줄여서 이전/다음 카드가 살짝 보일 공간 확보 */
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+/* 수정: 카드를 display:none/block으로 하나만 보여주던 방식 대신, 가로 스크롤 트랙으로 전환 */
+.keyword-track {
+	display: flex;
+	gap: 20px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory; /* 추가: 카드가 항상 중앙에 딱 맞춰 정렬되도록 스냅 */
+	scroll-behavior: smooth;
+	padding: 4px calc(50% - clamp(260px, 78vw, 480px) / 2); /* 추가: 첫/마지막 카드도 중앙까지 스크롤되도록 좌우 여백 확보 */
+	scrollbar-width: none; /* 추가: Firefox 스크롤바 숨김 */
+}
+
+.keyword-track::-webkit-scrollbar {
+	display: none; /* 추가: 크롬/사파리 스크롤바 숨김 */
+}
+
+.keyword-slide {
+	/* 추가: 카드 하나의 폭을 화면 폭에 맞춰 계산 (모니터에서는 480px, 좁은 화면에서는 78vw) */
+	flex: 0 0 clamp(260px, 78vw, 480px);
+	scroll-snap-align: center; /* 추가: 스크롤이 멈추면 항상 카드 중앙이 트랙 중앙에 오도록 */
+}
+
+.keyword-card {
+	min-height: 210px;
+	padding: 28px;
+	border-top: 4px solid var(--accent);
+	box-shadow: 0 12px 28px rgba(24, 34, 30, 0.08);
+	transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.keyword-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 18px 36px rgba(24, 34, 30, 0.14);
+}
+
+.keyword-card .card-number {
+	display: inline-block;
+	margin-bottom: 24px;
+	padding: 7px 11px;
+	border-radius: 999px;
+	background: var(--ink);
+	color: var(--accent);
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+}
+
+.keyword-card h2 {
+	font-size: 1.3rem;
+	line-height: 1.4;
+}
+
+.keyword-controls {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
+
+.next-keyword {
+	padding: 12px 20px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--ink);
+	color: #ffffff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.next-keyword:hover {
+	background: #344139;
+}
+
+.site-footer {
+	border-top: 1px solid var(--line);
+}
+
+.site-footer .container {
+	padding: 24px 0;
+}
+
+.site-footer p {
+	margin-bottom: 0;
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+
+:focus-visible {
+	outline: 3px solid #93c5fd;
+	outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+	main .container {
+		padding: 64px 0;
+	}
+
+	.social-grid {
+		grid-template-columns: 1fr;
+	}
+
+	/* 추가: 700px 이하에서 토글 버튼을 보이고, nav는 클릭 전까지 숨겨진 드롭다운으로 전환 */
+	.nav-toggle {
+		display: flex;
+	}
+
+	.primary-nav {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		flex-direction: column;
+		gap: 4px; /* 수정: 0 -> 4px, 항목끼리 붙어서 하나의 긴 박스처럼 보이던 문제 해결 */
+		width: 100%;
+		padding: 8px;
+		background: var(--background);
+		border-bottom: 1px solid var(--line);
+		box-shadow: 0 12px 28px rgba(24, 34, 30, 0.1);
+	}
+
+	.primary-nav.is-open {
+		display: flex; /* 추가: 버튼 클릭 시 JS가 이 클래스를 토글해서 드롭다운을 펼침 */
+	}
+
+	.nav-link {
+		width: 100%;
+		padding: 12px 16px; /* 수정: 10px -> 12px, 터치하기 편하도록 세로 여백 소폭 확대 */
+		text-align: left; /* 추가: 전체폭 박스 안에서 글자가 항상 왼쪽 정렬되도록 명시 */
+	}
+}
+
+@media (max-width: 420px) {
+	.container {
+		width: min(100% - 24px, 960px);
+	}
+
+}

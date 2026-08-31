@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>상우 돋보기 | SANGWOO</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container">
+				<!-- 추가: index.html과 동일하게 모바일용 햄버거 토글 버튼 추가 -->
+				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">
+					<span class="nav-toggle-bar"></span>
+					<span class="nav-toggle-bar"></span>
+					<span class="nav-toggle-bar"></span>
+				</button>
+				<nav class="primary-nav" id="primary-nav" aria-label="주요 메뉴">
+					<a class="nav-link" href="index.html">홈</a>
+					<a class="nav-link" href="keyword.html" aria-current="page">나의 키워드</a>
+				</nav>
+			</div>
+		</header>
+
+		<main class="keyword-main">
+			<div class="container">
+				<section class="intro" aria-labelledby="page-title">
+					<p class="eyebrow">02 / ABOUT ME</p>
+					<h1 id="page-title" class="keyword-title">나를 설명하는 세 가지 키워드</h1>
+				</section>
+
+				<section class="keyword-slider" aria-label="상우의 세 가지 키워드" aria-live="polite">
+					<!-- 수정: 카드를 가로 스크롤 트랙으로 묶어서 좌우에 이전/다음 카드가 살짝 보이도록 변경 -->
+					<div class="keyword-track">
+						<article class="keyword-card keyword-slide">
+							<header>
+								<p class="card-number">01 / KEYWORD</p>
+								<h2>내가 즐겨보는 콘텐츠는?</h2>
+							</header>
+							<p>NETFLIX, YouTube, Instagram</p>
+						</article>
+
+						<article class="keyword-card keyword-slide">
+							<header>
+								<p class="card-number">02 / KEYWORD</p>
+								<h2>나의 취미는?</h2>
+							</header>
+							<p>풋살, 헬스, 영화 감상, 독서</p>
+						</article>
+
+						<article class="keyword-card keyword-slide">
+							<header>
+								<p class="card-number">03 / KEYWORD</p>
+								<h2>외출할 때 가방에 꼭 챙기는 물품은?</h2>
+							</header>
+							<p>휴대폰, 지갑, 이어폰</p>
+						</article>
+					</div>
+
+					<nav class="keyword-controls" aria-label="키워드 이동">
+						<button id="next-keyword" class="next-keyword" type="button">다음 →</button>
+					</nav>
+				</section>
+			</div>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<p>© <span data-current-year></span> SANGWOO</p>
+			</div>
+		</footer>
+		<script src="script.js"></script>
+	</body>
+</html>
